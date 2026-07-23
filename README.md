@@ -1,4 +1,4 @@
-# EmpathyAI 
+# EmpathyAI
 
 Handles **response generation** and **safety checking** for the EmpathyAI pipeline.
 
