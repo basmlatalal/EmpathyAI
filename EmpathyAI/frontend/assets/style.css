@@ -1,180 +1,366 @@
 /* =========================
-   GLOBAL
+COLOR PALETTE
 ========================= */
 
-.stApp {
+:root {
+    --bg: #2C2C2C;
+    --sidebar: #612D53;
 
-    background-color: #202123;
+    --card: #853953;
+    --card-hover: #9A4562;
 
-}
+    --input: #612D53;
 
+    --primary: #853953;
+    --primary-hover: #9A4562;
 
-section[data-testid="stSidebar"] {
+    --accent: #C87591;
 
-    background-color: #171717;
+    --text: #FFFFFF;
+    --text-secondary: #F3F4F4;
 
-    border-right: 1px solid #303030;
+    --border: #A65A73;
 
+    --user-message: #853953;
+    --assistant-message: #612D53;
+
+    --white: #FFFFFF;
+    --soft-white: #F3F4F4;
 }
 
 
 /* =========================
-   TEXT
+GLOBAL
+========================= */
+
+.stApp {
+    background-color: var(--bg);
+}
+
+.main {
+    background-color: var(--bg);
+}
+
+
+/* =========================
+SIDEBAR
+========================= */
+
+section[data-testid="stSidebar"] {
+    background-color: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+
+/* Sidebar text */
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] span {
+    color: var(--text) !important;
+}
+
+
+/* =========================
+GENERAL TEXT
 ========================= */
 
 h1,
 h2,
-h3,
+h3 {
+    color: var(--text) !important;
+}
+
 p,
-span,
 label {
-
-    color: white;
-
+    color: var(--text-secondary) !important;
 }
 
 
 /* =========================
-   HEADER
+HEADER
 ========================= */
 
 .app-header {
-
-    padding: 20px 0 20px 0;
-
+    padding: 20px 0;
 }
-
 
 .app-header h1 {
-
     margin: 0;
-
     font-size: 30px;
-
+    color: var(--text) !important;
 }
 
-
 .app-header p {
-
     margin-top: 5px;
-
-    color: #9ca3af;
-
+    color: var(--text-secondary) !important;
 }
 
 
 /* =========================
-   WELCOME
+WELCOME CARD
 ========================= */
 
 .welcome-container {
-
     text-align: center;
 
     margin-top: 18vh;
-
     margin-bottom: 40px;
 
-}
+    background: var(--card);
 
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 45px 30px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
 
 .welcome-container h1 {
-
     font-size: 36px;
-
+    color: var(--white) !important;
 }
 
-
 .welcome-container p {
-
-    color: #9ca3af;
-
+    color: var(--soft-white) !important;
     font-size: 17px;
-
 }
 
 
 /* =========================
-   CHAT
+CHAT
 ========================= */
 
 [data-testid="stChatMessage"] {
-
     padding: 10px 0;
-
 }
-
 
 [data-testid="stChatMessageContent"] {
-
     max-width: 100%;
-
 }
 
 
 /* =========================
-   SIDEBAR
+USER CHAT BUBBLE
 ========================= */
 
-.sidebar-subtitle {
-
-    color: #9ca3af;
-
-    margin-top: -10px;
-
+[data-testid="stChatMessage"] {
+    color: var(--text) !important;
 }
 
 
-section[data-testid="stSidebar"] button {
+/* User message */
 
-    border-radius: 8px !important;
-
-    border: none !important;
-
-}
-
-
-section[data-testid="stSidebar"] button:hover {
-
-    background-color: #2a2a2a;
-
+[data-testid="stChatMessage"]:has(
+    [data-testid="stChatMessageAvatarUser"]
+) {
+    background-color: transparent;
 }
 
 
 /* =========================
-   INPUT
+SUGGESTION BUTTONS
+========================= */
+
+.stButton > button {
+    background-color: var(--card) !important;
+
+    color: var(--white) !important;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: 12px !important;
+
+    min-height: 48px;
+
+    font-size: 15px;
+
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background-color: var(--card-hover) !important;
+
+    border-color: var(--accent) !important;
+
+    color: var(--white) !important;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+SIDEBAR BUTTONS
+========================= */
+
+section[data-testid="stSidebar"] button {
+    background-color: transparent !important;
+
+    color: var(--white) !important;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: 10px !important;
+
+    transition: all 0.2s ease;
+}
+
+section[data-testid="stSidebar"] button:hover {
+    background-color: var(--card-hover) !important;
+
+    border-color: var(--accent) !important;
+
+    color: var(--white) !important;
+}
+
+
+/* =========================
+NEW CHAT BUTTON
+========================= */
+
+section[data-testid="stSidebar"] button[kind="primary"] {
+    background-color: var(--card) !important;
+
+    color: var(--white) !important;
+
+    border: 1px solid var(--border) !important;
+
+    font-weight: 600;
+}
+
+section[data-testid="stSidebar"] button[kind="primary"]:hover {
+    background-color: var(--card-hover) !important;
+
+    border-color: var(--accent) !important;
+}
+
+
+/* =========================
+SIDEBAR SEARCH
+========================= */
+
+section[data-testid="stSidebar"] input {
+    background-color: var(--input) !important;
+
+    color: var(--white) !important;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: 10px !important;
+}
+
+section[data-testid="stSidebar"] input::placeholder {
+    color: var(--soft-white) !important;
+}
+
+
+/* =========================
+CHAT INPUT
 ========================= */
 
 [data-testid="stChatInput"] {
+    background-color: var(--input) !important;
 
-    border-radius: 14px;
+    border: 1px solid var(--border) !important;
 
+    border-radius: 16px !important;
 }
 
 
-textarea {
+/* Text inside chat input */
+
+[data-testid="stChatInput"] textarea {
+    background-color: var(--input) !important;
+
+    color: var(--white) !important;
 
     border-radius: 14px !important;
+}
 
+
+/* Placeholder */
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: var(--soft-white) !important;
+}
+
+
+/* Send button */
+
+[data-testid="stChatInput"] button {
+    background-color: var(--card) !important;
+
+    color: var(--white) !important;
+
+    border-radius: 10px !important;
+
+    border: none !important;
+}
+
+[data-testid="stChatInput"] button:hover {
+    background-color: var(--card-hover) !important;
 }
 
 
 /* =========================
-   RESPONSIVE
+SIDEBAR TITLE
+========================= */
+
+.sidebar-subtitle {
+    color: var(--soft-white) !important;
+
+    margin-top: -10px;
+}
+
+
+/* =========================
+SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--card);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+
+/* =========================
+STREAMLIT HEADER
+========================= */
+
+header[data-testid="stHeader"] {
+    background-color: var(--bg);
+}
+
+
+/* =========================
+RESPONSIVE
 ========================= */
 
 @media (max-width: 768px) {
 
     .welcome-container {
-
         margin-top: 10vh;
 
+        padding: 30px 20px;
     }
 
     .welcome-container h1 {
-
         font-size: 28px;
-
     }
-
 }
